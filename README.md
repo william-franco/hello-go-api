@@ -120,7 +120,6 @@ make smoke
 git add . && git commit -m ":rocket: Initial commit." && git push
 git add . && git commit -m ":building_construction: Added initial project architecture." && git push
 git add . && git commit -m ":building_construction: Update project architecture." && git push
-git add . && git commit -m ":building_construction: Added Go REST API with Swagger, Docker, Kiri, CI, tests and documentation." && git push
 git add . && git commit -m ":memo: Updated project documentation." && git push
 git add . && git commit -m ":memo: Updated code documentation." && git push
 git add . && git commit -m ":white_check_mark: Added feature xyz." && git push
