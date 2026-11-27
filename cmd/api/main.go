@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/william-franco/hello-go/internal/handler"
-	applog "github.com/william-franco/hello-go/internal/middleware"
+	"github.com/william-franco/hello-go-api/internal/handler"
+	applog "github.com/william-franco/hello-go-api/internal/middleware"
 )
 
 // @title           Hello Go API
@@ -16,7 +16,7 @@ import (
 // @termsOfService  http://swagger.io/terms/
 
 // @contact.name   API Support
-// @contact.url    https://github.com/william-franco/hello-go
+// @contact.url    https://github.com/william-franco/hello-go-api
 
 // @license.name  MIT
 // @license.url   https://opensource.org/licenses/MIT

@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## 2026-11-27
 
+- Commit: Renamed project to hello-go-api.
+  - Updated Go module path, imports, Swagger metadata, and CI container name to match the repository name.
+
 - Commit: Updated CI workflow.
   - Bumped actions/checkout to v5 to align with Node.js 24 runners and remove deprecation warnings.
 

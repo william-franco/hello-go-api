@@ -1,4 +1,4 @@
-module github.com/william-franco/hello-go
+module github.com/william-franco/hello-go-api
 
 go 1.23
 

@@ -1,4 +1,4 @@
-# Hello Go
+# Hello Go API
 
 Minimal Go REST API: health check, JSON greetings, Swagger documentation, and local or container execution via **Kiri**.
 

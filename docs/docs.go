@@ -12,7 +12,7 @@ const docTemplate = `{
         "termsOfService": "http://swagger.io/terms/",
         "contact": {
             "name": "API Support",
-            "url": "https://github.com/william-franco/hello-go"
+            "url": "https://github.com/william-franco/hello-go-api"
         },
         "license": {
             "name": "MIT",
@@ -37,7 +37,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go_internal_dto.HealthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HealthResponse"
                         }
                     }
                 }
@@ -57,7 +57,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse"
                         }
                     }
                 }
@@ -86,7 +86,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse"
                         }
                     }
                 }
@@ -94,7 +94,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_william-franco_hello-go_internal_dto.HealthResponse": {
+        "github_com_william-franco_hello-go-api_internal_dto.HealthResponse": {
             "type": "object",
             "properties": {
                 "status": {
@@ -103,7 +103,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hello-go_internal_dto.HelloResponse": {
+        "github_com_william-franco_hello-go-api_internal_dto.HelloResponse": {
             "type": "object",
             "properties": {
                 "message": {

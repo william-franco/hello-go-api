@@ -8,8 +8,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hello-go/internal/dto"
-	"github.com/william-franco/hello-go/internal/service"
+	"github.com/william-franco/hello-go-api/internal/dto"
+	"github.com/william-franco/hello-go-api/internal/service"
 )
 
 func newHelloTestRouter() http.Handler {

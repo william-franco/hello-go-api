@@ -1,12 +1,12 @@
 basePath: /api/v1
 definitions:
-  github_com_william-franco_hello-go_internal_dto.HealthResponse:
+  github_com_william-franco_hello-go-api_internal_dto.HealthResponse:
     properties:
       status:
         example: ok
         type: string
     type: object
-  github_com_william-franco_hello-go_internal_dto.HelloResponse:
+  github_com_william-franco_hello-go-api_internal_dto.HelloResponse:
     properties:
       message:
         example: Hello, World!
@@ -16,7 +16,7 @@ host: localhost:8090
 info:
   contact:
     name: API Support
-    url: https://github.com/william-franco/hello-go
+    url: https://github.com/william-franco/hello-go-api
   description: Minimal REST API with health and hello endpoints.
   license:
     name: MIT
@@ -34,7 +34,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HealthResponse'
+            $ref: '#/definitions/github_com_william-franco_hello-go-api_internal_dto.HealthResponse'
       summary: Liveness check
       tags:
       - health
@@ -47,7 +47,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse'
+            $ref: '#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse'
       summary: Default greeting
       tags:
       - hello
@@ -66,7 +66,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse'
+            $ref: '#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse'
       summary: Personalized greeting
       tags:
       - hello

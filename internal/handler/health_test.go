@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/william-franco/hello-go/internal/dto"
+	"github.com/william-franco/hello-go-api/internal/dto"
 )
 
 func TestHealthHandler_Get(t *testing.T) {

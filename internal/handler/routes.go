@@ -7,10 +7,10 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	httpSwagger "github.com/swaggo/http-swagger/v2"
 
-	applog "github.com/william-franco/hello-go/internal/middleware"
-	"github.com/william-franco/hello-go/internal/service"
+	applog "github.com/william-franco/hello-go-api/internal/middleware"
+	"github.com/william-franco/hello-go-api/internal/service"
 
-	_ "github.com/william-franco/hello-go/docs"
+	_ "github.com/william-franco/hello-go-api/docs"
 )
 
 // NewRouter builds the HTTP router with all routes.
