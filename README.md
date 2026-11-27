@@ -13,6 +13,8 @@ go run ./cmd/api
 
 Default port is `8080` (`http://localhost:8080`). To match compose, set `PORT=8090` before starting the server.
 
+For Swagger UI and permissive CORS locally, set `APP_ENV=development` (see below). Without it, the server behaves like production (no `/swagger` routes).
+
 ## Unit tests
 
 ```bash
@@ -23,6 +25,8 @@ make test
 
 ## Swagger
 
+Swagger **HTTP routes** (`/swagger/*`) are registered only when `APP_ENV=development` (e.g. Kiri compose). Generated files under `docs/` remain in the repo for CI; they are not served in production-like runs.
+
 Generate or refresh docs after changing handler annotations:
 
 ```bash
@@ -30,10 +34,19 @@ go install github.com/swaggo/swag/cmd/swag@latest
 make swagger
 ```
 
-| Resource | URL (compose / PORT=8090) | URL (local run :8080) |
-|----------|---------------------------|------------------------|
+| Resource | URL when `APP_ENV=development` (compose :8090) | Local :8080 with `APP_ENV=development` |
+|----------|-----------------------------------------------|----------------------------------------|
 | Swagger UI | http://localhost:8090/swagger/index.html | http://localhost:8080/swagger/index.html |
 | OpenAPI JSON | http://localhost:8090/swagger/doc.json | http://localhost:8080/swagger/doc.json |
+
+## CORS
+
+| Variable | Values | Behavior |
+|----------|--------|----------|
+| `APP_ENV` | `development` | Allows all origins (`*`) for browser clients |
+| `APP_ENV` | other / unset | Uses `CORS_ALLOWED_ORIGINS` (comma-separated list, e.g. `https://app.example.com`) |
+
+`compose.yaml` sets `APP_ENV=development` for local containers. In production, omit `APP_ENV=development` and set explicit origins.
 
 ## Run with Kiri (Docker)
 

@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## 2026-11-27
 
+- Commit: Added CORS support and restricted Swagger to development.
+  - Chi cors middleware (permissive in development, CORS_ALLOWED_ORIGINS otherwise). Swagger routes registered only when APP_ENV=development.
+
 - Commit: Renamed project to hello-go-api.
   - Updated Go module path, imports, Swagger metadata, and CI container name to match the repository name.
 

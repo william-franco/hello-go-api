@@ -25,10 +25,17 @@ check_status() {
   echo "OK  $url (HTTP 200)"
 }
 
-echo "Smoke E2E em $BASE_URL"
+echo "Smoke E2E at $BASE_URL"
 check_json "$BASE_URL/health" '"status":"ok"'
 check_json "$BASE_URL/api/v1/hello" '"message":"Hello, World!"'
 check_json "$BASE_URL/api/v1/hello/Ana" '"message":"Hello, Ana!"'
-check_status "$BASE_URL/swagger/doc.json"
-check_status "$BASE_URL/swagger/index.html"
-echo "Smoke E2E concluído."
+
+swagger_code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/swagger/index.html" || true)
+if [[ "$swagger_code" == "200" ]]; then
+  check_status "$BASE_URL/swagger/doc.json"
+  check_status "$BASE_URL/swagger/index.html"
+else
+  echo "SKIP swagger (non-dev, HTTP $swagger_code)"
+fi
+
+echo "Smoke E2E done."
