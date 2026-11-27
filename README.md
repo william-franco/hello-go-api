@@ -135,12 +135,6 @@ git add . && git commit -m ":construction_worker: Building in progress." && git 
 git add . && git commit -m ":construction_worker: Added CI build system." && git push
 ```
 
-Suggested commit for the pending delivery:
-
-```
-git add . && git commit -m ":building_construction: Added Go REST API with Swagger, Docker, Kiri, CI, tests and documentation."
-```
-
 ## License
 
 MIT License
