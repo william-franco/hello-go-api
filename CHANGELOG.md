@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## 2026-11-27
 
+- Commit: Updated CI workflow.
+  - Bumped actions/checkout to v5 to align with Node.js 24 runners and remove deprecation warnings.
+
 - Commit: Added Go REST API with Swagger, Docker, Kiri, CI, tests and documentation.
   - Chi REST API with Swagger and unit tests; multi-stage Docker image and Kiri/Docker Compose; structured request logging; GitHub Actions CI (test, swagger drift, docker smoke); E2E smoke script; CHANGELOG from project start; English README.
 
