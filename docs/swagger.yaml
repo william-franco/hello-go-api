@@ -1,0 +1,73 @@
+basePath: /api/v1
+definitions:
+  github_com_william-franco_hello-go_internal_dto.HealthResponse:
+    properties:
+      status:
+        example: ok
+        type: string
+    type: object
+  github_com_william-franco_hello-go_internal_dto.HelloResponse:
+    properties:
+      message:
+        example: Hello, World!
+        type: string
+    type: object
+host: localhost:8090
+info:
+  contact:
+    name: API Support
+    url: https://github.com/william-franco/hello-go
+  description: Minimal REST API with health and hello endpoints.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Hello Go API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      description: Returns API health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HealthResponse'
+      summary: Liveness check
+      tags:
+      - health
+  /hello:
+    get:
+      description: Returns Hello, World!
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse'
+      summary: Default greeting
+      tags:
+      - hello
+  /hello/{name}:
+    get:
+      description: Returns a greeting for the given name
+      parameters:
+      - description: Name to greet
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_william-franco_hello-go_internal_dto.HelloResponse'
+      summary: Personalized greeting
+      tags:
+      - hello
+swagger: "2.0"

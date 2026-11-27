@@ -26,6 +26,10 @@ profile.cov
 go.work
 go.work.sum
 
+# Local binaries
+/bin
+/api
+
 # env file
 .env
 

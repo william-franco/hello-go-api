@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## 2026-11-27
+
+- Commit: Added Go REST API with Swagger, Docker, Kiri, CI, tests and documentation.
+  - Chi REST API with Swagger and unit tests; multi-stage Docker image and Kiri/Docker Compose; structured request logging; GitHub Actions CI (test, swagger drift, docker smoke); E2E smoke script; CHANGELOG from project start; English README.
+
+- Commit: Update project architecture.
+  - Refined the project structure and responsibilities to improve maintainability and extensibility.
+
+## 2023-11-18
+
+- Commit: update dev dependencies.
+  - Refreshed dependency versions and related build configuration to keep the project current.
+
+## 2023-08-10
+
+- Commit: upgrade to nestjs.
+  - Applied the change described by this commit and integrated it into the project history.
+
+## 2023-06-10
+
+- Commit: update project to typescript.
+  - Applied the change described by this commit and integrated it into the project history.
+
+- Commit: update project.
+  - Applied the change described by this commit and integrated it into the project history.
+
+## 2021-07-28
+
+- Commit: First commit.
+  - Established the initial project structure and baseline implementation.

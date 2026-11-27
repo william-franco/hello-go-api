@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    image: hello-go-api:local
+    ports:
+      - "8090:8080"
+    environment:
+      APP_ENV: development
+      LOG_FORMAT: json
+    read_only: true
