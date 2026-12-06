@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/william-franco/hello-go-api/internal/dto"
+	"github.com/william-franco/hello-go-api/internal/features/health/dto"
 )
 
 // HealthHandler serves liveness checks.

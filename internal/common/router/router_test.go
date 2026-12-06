@@ -1,4 +1,4 @@
-package handler
+package router
 
 import (
 	"net/http"
@@ -6,10 +6,10 @@ import (
 	"testing"
 )
 
-func TestNewRouter_Swagger_Development(t *testing.T) {
+func TestNew_Swagger_Development(t *testing.T) {
 	t.Setenv("APP_ENV", "development")
 
-	r := NewRouter()
+	r := New()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
@@ -19,10 +19,10 @@ func TestNewRouter_Swagger_Development(t *testing.T) {
 	}
 }
 
-func TestNewRouter_Swagger_Production_NotExposed(t *testing.T) {
+func TestNew_Swagger_Production_NotExposed(t *testing.T) {
 	t.Setenv("APP_ENV", "production")
 
-	r := NewRouter()
+	r := New()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
@@ -32,10 +32,10 @@ func TestNewRouter_Swagger_Production_NotExposed(t *testing.T) {
 	}
 }
 
-func TestNewRouter_Swagger_DefaultEnv_NotExposed(t *testing.T) {
+func TestNew_Swagger_DefaultEnv_NotExposed(t *testing.T) {
 	t.Setenv("APP_ENV", "")
 
-	r := NewRouter()
+	r := New()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)

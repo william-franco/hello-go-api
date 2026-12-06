@@ -37,7 +37,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HealthResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_features_health_dto.HealthResponse"
                         }
                     }
                 }
@@ -57,7 +57,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_features_hello_dto.HelloResponse"
                         }
                     }
                 }
@@ -86,7 +86,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_dto.HelloResponse"
+                            "$ref": "#/definitions/github_com_william-franco_hello-go-api_internal_features_hello_dto.HelloResponse"
                         }
                     }
                 }
@@ -94,7 +94,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_william-franco_hello-go-api_internal_dto.HealthResponse": {
+        "github_com_william-franco_hello-go-api_internal_features_health_dto.HealthResponse": {
             "type": "object",
             "properties": {
                 "status": {
@@ -103,7 +103,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_william-franco_hello-go-api_internal_dto.HelloResponse": {
+        "github_com_william-franco_hello-go-api_internal_features_hello_dto.HelloResponse": {
             "type": "object",
             "properties": {
                 "message": {

@@ -127,6 +127,47 @@ make smoke
 | Default hello | http://localhost:8090/api/v1/hello |
 | Hello by name | http://localhost:8090/api/v1/hello/World |
 
+## Structure
+
+```mermaid
+flowchart TB
+  RouterApp[router.New]
+  RouterApp --> HealthRoute[health.handler]
+  RouterApp --> HelloRoute[hello.handler]
+  HelloRoute --> HelloService[hello.service]
+```
+
+## Stack
+
+| Technology | Version |
+|------------|---------|
+| Go | 1.23 |
+| Chi | v5.2.1 |
+| go-chi/cors | v1.2.1 |
+| Swag | v1.16.4 |
+| http-swagger v2 | v2.0.2 |
+| Compose host port | 8090 |
+
+## Architecture
+
+Feature-based MVC: HTTP handlers act as controllers, services encapsulate logic, and DTOs shape JSON. Shared wiring lives under `internal/common/` (config, middleware, router).
+
+```
+internal/
+├── common/
+│   ├── config/
+│   ├── middleware/
+│   └── router/
+└── features/
+    ├── health/
+    │   ├── dto/
+    │   └── handler/
+    └── hello/
+        ├── dto/
+        ├── handler/
+        └── service/
+```
+
 ## Commits
 
 ```

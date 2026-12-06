@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/william-franco/hello-go-api/internal/handler"
-	applog "github.com/william-franco/hello-go-api/internal/middleware"
+	appmiddleware "github.com/william-franco/hello-go-api/internal/common/middleware"
+	"github.com/william-franco/hello-go-api/internal/common/router"
 )
 
 // @title           Hello Go API
@@ -30,9 +30,9 @@ func main() {
 	}
 
 	addr := fmt.Sprintf(":%s", port)
-	logger := applog.NewLogger()
+	logger := appmiddleware.NewLogger()
 	logger.Info("server start", slog.String("addr", addr))
-	if err := http.ListenAndServe(addr, handler.NewRouter()); err != nil {
+	if err := http.ListenAndServe(addr, router.New()); err != nil {
 		logger.Error("server stopped", slog.Any("err", err))
 		os.Exit(1)
 	}

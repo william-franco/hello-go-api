@@ -6,8 +6,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hello-go-api/internal/dto"
-	"github.com/william-franco/hello-go-api/internal/service"
+	"github.com/william-franco/hello-go-api/internal/features/hello/dto"
+	"github.com/william-franco/hello-go-api/internal/features/hello/service"
 )
 
 // HelloHandler serves hello endpoints.
