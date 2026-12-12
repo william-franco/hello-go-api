@@ -2,7 +2,7 @@
 
 Minimal Go REST API: health check, JSON greetings, Swagger documentation, and local or container execution via **Kiri**.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](ARCH.md) (Clean Architecture).
 
 ## Run Project
 
@@ -131,10 +131,10 @@ make smoke
 
 ```mermaid
 flowchart TB
-  RouterApp[router.New]
-  RouterApp --> HealthRoute[health.handler]
-  RouterApp --> HelloRoute[hello.handler]
-  HelloRoute --> HelloService[hello.service]
+  main[cmd/api main] --> wire[app.BuildRouter]
+  wire --> HTTP[infrastructure/http]
+  HTTP --> App[application]
+  App --> Domain[domain]
 ```
 
 ## Stack
@@ -150,22 +150,21 @@ flowchart TB
 
 ## Architecture
 
-Feature-based MVC: HTTP handlers act as controllers, services encapsulate logic, and DTOs shape JSON. Shared wiring lives under `internal/common/` (config, middleware, router).
+Clean Architecture em camadas reduzidas: **domain** (`Greet`), **application** (`HelloService` + DTOs), **infrastructure/http** (handlers, router, middleware, config). Composição em `internal/app/wire.go`. Sem pacote `ports` (sem persistência externa). Detalhes em [ARCH.md](ARCH.md).
 
 ```
 internal/
-├── common/
-│   ├── config/
-│   ├── middleware/
-│   └── router/
-└── features/
-    ├── health/
-    │   ├── dto/
-    │   └── handler/
-    └── hello/
-        ├── dto/
+├── domain/
+├── application/
+│   └── dto/
+├── app/
+│   └── wire.go
+└── infrastructure/
+    ├── config/
+    └── http/
         ├── handler/
-        └── service/
+        ├── router/
+        └── middleware/
 ```
 
 ## Commits

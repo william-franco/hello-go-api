@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-chi/cors"
 
-	"github.com/william-franco/hello-go-api/internal/common/config"
+	"github.com/william-franco/hello-go-api/internal/infrastructure/config"
 )
 
 func parseOrigins(s string) []string {

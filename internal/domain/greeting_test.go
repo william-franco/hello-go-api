@@ -1,10 +1,8 @@
-package service
+package domain
 
 import "testing"
 
-func TestHelloService_Greet(t *testing.T) {
-	svc := NewHelloService()
-
+func TestGreet(t *testing.T) {
 	tests := []struct {
 		name string
 		in   string
@@ -18,7 +16,7 @@ func TestHelloService_Greet(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := svc.Greet(tt.in); got != tt.want {
+			if got := Greet(tt.in); got != tt.want {
 				t.Fatalf("Greet(%q) = %q, want %q", tt.in, got, tt.want)
 			}
 		})

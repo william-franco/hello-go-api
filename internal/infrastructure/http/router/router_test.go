@@ -1,15 +1,17 @@
-package router
+package router_test
 
 import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/william-franco/hello-go-api/internal/app"
 )
 
-func TestNew_Swagger_Development(t *testing.T) {
+func TestBuild_Swagger_Development(t *testing.T) {
 	t.Setenv("APP_ENV", "development")
 
-	r := New()
+	r := app.BuildRouter()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
@@ -19,10 +21,10 @@ func TestNew_Swagger_Development(t *testing.T) {
 	}
 }
 
-func TestNew_Swagger_Production_NotExposed(t *testing.T) {
+func TestBuild_Swagger_Production_NotExposed(t *testing.T) {
 	t.Setenv("APP_ENV", "production")
 
-	r := New()
+	r := app.BuildRouter()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)
@@ -32,10 +34,10 @@ func TestNew_Swagger_Production_NotExposed(t *testing.T) {
 	}
 }
 
-func TestNew_Swagger_DefaultEnv_NotExposed(t *testing.T) {
+func TestBuild_Swagger_DefaultEnv_NotExposed(t *testing.T) {
 	t.Setenv("APP_ENV", "")
 
-	r := New()
+	r := app.BuildRouter()
 	req := httptest.NewRequest(http.MethodGet, "/swagger/index.html", nil)
 	rec := httptest.NewRecorder()
 	r.ServeHTTP(rec, req)

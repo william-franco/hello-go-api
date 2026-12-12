@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-12
+
+- Commit: Restructure into Clean Architecture layers.
+  - Slim layout: `domain`, `application`, `infrastructure/http`, and `internal/app/wire.go`; removed `internal/features` and `internal/common`; ARCH.md and README updated.
+
 ## 2026-11-27
 
 - Commit: Added CORS support and restricted Swagger to development.

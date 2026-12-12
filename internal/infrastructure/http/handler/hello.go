@@ -1,22 +1,22 @@
 package handler
 
 import (
-	"encoding/json"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hello-go-api/internal/features/hello/dto"
-	"github.com/william-franco/hello-go-api/internal/features/hello/service"
+	"github.com/william-franco/hello-go-api/internal/application"
+	"github.com/william-franco/hello-go-api/internal/application/dto"
+	"github.com/william-franco/hello-go-api/internal/infrastructure/http/httputil"
 )
 
 // HelloHandler serves hello endpoints.
 type HelloHandler struct {
-	svc *service.HelloService
+	svc *application.HelloService
 }
 
 // NewHelloHandler returns a HelloHandler.
-func NewHelloHandler(svc *service.HelloService) *HelloHandler {
+func NewHelloHandler(svc *application.HelloService) *HelloHandler {
 	return &HelloHandler{svc: svc}
 }
 
@@ -47,7 +47,5 @@ func (h *HelloHandler) GetByName(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *HelloHandler) writeHello(w http.ResponseWriter, name string) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	_ = json.NewEncoder(w).Encode(dto.HelloResponse{Message: h.svc.Greet(name)})
+	httputil.WriteJSON(w, http.StatusOK, dto.HelloResponse{Message: h.svc.Greet(name)})
 }

@@ -8,12 +8,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/william-franco/hello-go-api/internal/features/hello/dto"
-	"github.com/william-franco/hello-go-api/internal/features/hello/service"
+	"github.com/william-franco/hello-go-api/internal/application"
+	"github.com/william-franco/hello-go-api/internal/application/dto"
 )
 
 func newHelloTestRouter() http.Handler {
-	svc := service.NewHelloService()
+	svc := application.NewHelloService()
 	h := NewHelloHandler(svc)
 	r := chi.NewRouter()
 	r.Get("/api/v1/hello", h.GetDefault)

@@ -6,11 +6,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/william-franco/hello-go-api/internal/features/health/dto"
+	"github.com/william-franco/hello-go-api/internal/application/dto"
 )
 
 func TestHealthHandler_Get(t *testing.T) {
-	h := NewHealthHandler()
+	h := &HealthHandler{}
 	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	rec := httptest.NewRecorder()
 
