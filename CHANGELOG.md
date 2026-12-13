@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 2026-12-13
+
+- Commit: Removed ARCH.md; architecture documented in README only.
+  - Removed `ARCH.md` and cross-workspace doc links; README Structure and Architecture sections document the layout.
+
 ## 2026-12-12
 
 - Commit: Restructure into Clean Architecture layers.

@@ -2,7 +2,7 @@
 
 Minimal Go REST API: health check, JSON greetings, Swagger documentation, and local or container execution via **Kiri**.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: [ARCH.md](ARCH.md) (Clean Architecture).
+See [CHANGELOG.md](CHANGELOG.md) for release history. Project layout: see **Structure** and **Architecture** below.
 
 ## Run Project
 
@@ -150,7 +150,7 @@ flowchart TB
 
 ## Architecture
 
-Clean Architecture em camadas reduzidas: **domain** (`Greet`), **application** (`HelloService` + DTOs), **infrastructure/http** (handlers, router, middleware, config). Composição em `internal/app/wire.go`. Sem pacote `ports` (sem persistência externa). Detalhes em [ARCH.md](ARCH.md).
+Clean Architecture em camadas reduzidas: **domain** (`Greet`), **application** (`HelloService` + DTOs), **infrastructure/http** (handlers, router, middleware, config). Composição em `internal/app/wire.go`. Sem pacote `ports` (sem persistência externa).
 
 ```
 internal/
