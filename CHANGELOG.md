@@ -7,6 +7,9 @@ All notable changes to this project are documented in this file.
 - Commit: Removed ARCH.md; architecture documented in README only.
   - Removed `ARCH.md` and cross-workspace doc links; README Structure and Architecture sections document the layout.
 
+- Commit: Regenerated Swagger docs for application DTO paths.
+  - Regenerated `docs/` so CI swagger drift check passes after Clean Architecture migration.
+
 ## 2026-12-12
 
 - Commit: Restructure into Clean Architecture layers.
